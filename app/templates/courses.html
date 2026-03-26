@@ -1,0 +1,217 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Kurslar — PDP Junior{% endblock %}
+{% block body_class %}page-courses{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+  <div class="container page-hero__inner">
+    <nav class="breadcrumb">
+      <a href="{% url 'index' %}">Bosh sahifa</a>
+      <span>›</span>
+      <span>Kurslar</span>
+    </nav>
+    <div class="page-hero__tag">📚 Barcha kurslar</div>
+    <h1 class="page-hero__title">Bizning <span>Kurslarimiz</span></h1>
+    <p class="page-hero__sub">7 yoshdan 17 yoshgacha bo'lgan bolalar uchun maxsus ishlab chiqilgan 8 ta kurs. Hamma narsa o'yin orqali va qiziqarli tarzda.</p>
+  </div>
+</section>
+
+<section style="padding:80px 0">
+  <div class="container">
+
+    <!-- Filter -->
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">Barchasi</button>
+      <button class="filter-btn" data-filter="beginner">Boshlang'ich</button>
+      <button class="filter-btn" data-filter="intermediate">O'rta daraja</button>
+      <button class="filter-btn" data-filter="advanced">Yuqori daraja</button>
+    </div>
+
+    <div class="courses-grid">
+      {% for course in courses %}
+      <article class="course-card" data-level="{{ course.level }}">
+        <div class="course-card__media course-card__media--{% cycle 'purple' 'yellow' 'green' 'blue' 'coral' 'teal' %}">
+          <span class="course-card__emoji">
+            {% if 'Python' in course.name %}🐍
+            {% elif 'Robot' in course.name %}🤖
+            {% elif 'Web' in course.name %}🌐
+            {% elif 'AI' in course.name or 'ML' in course.name %}🧠
+            {% elif 'Scratch' in course.name %}🎮
+            {% elif 'San' in course.name %}🎨
+            {% else %}💻{% endif %}
+          </span>
+          <span class="course-card__badge">{{ course.age_range }} yosh</span>
+        </div>
+        <div class="course-card__body">
+          <h3 class="course-card__title">{{ course.name }}</h3>
+          <p class="course-card__desc">{{ course.description|truncatechars:100 }}</p>
+          <div class="course-card__meta">
+            <div class="course-meta-item"><span>📅</span> {{ course.duration_months }} oy</div>
+            <div class="course-meta-item"><span>📊</span> {{ course.get_level_display }}</div>
+            <div class="course-meta-item"><span>👶</span> {{ course.age_range }} yosh</div>
+          </div>
+          <div class="course-card__footer">
+            <div class="course-card__price">
+              {% if course.price %}{{ course.price|floatformat:0 }} so'm<small>/oy</small>
+              {% else %}<span style="color:var(--green);font-size:14px">Bepul sinov</span>{% endif %}
+            </div>
+            <a href="{% url 'course_detail' course.slug %}" class="btn btn--primary" style="padding:8px 18px;font-size:13px">Batafsil →</a>
+          </div>
+        </div>
+      </article>
+      {% empty %}
+      <!-- Placeholder cards -->
+      <article class="course-card">
+        <div class="course-card__media course-card__media--purple">
+          <span class="course-card__emoji">🐍</span>
+          <span class="course-card__badge">10-17 yosh</span>
+        </div>
+        <div class="course-card__body">
+          <h3 class="course-card__title">Python dasturlash</h3>
+          <p class="course-card__desc">Mantiqiy fikrlash, algoritmlar va dasturlash asoslarini o'rganing. Loyihalar orqali amaliy ko'nikma hosil qiling.</p>
+          <div class="course-card__meta">
+            <div class="course-meta-item"><span>📅</span> 3 oy</div>
+            <div class="course-meta-item"><span>📊</span> Boshlang'ich</div>
+          </div>
+          <div class="course-card__footer">
+            <div class="course-card__price">350 000 so'm<small>/oy</small></div>
+            <a href="#" class="btn btn--primary" style="padding:8px 18px;font-size:13px">Batafsil →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="course-card">
+        <div class="course-card__media course-card__media--yellow">
+          <span class="course-card__emoji">🤖</span>
+          <span class="course-card__badge">8-14 yosh</span>
+        </div>
+        <div class="course-card__body">
+          <h3 class="course-card__title">Robototexnika</h3>
+          <p class="course-card__desc">Arduino va Lego Mindstorms bilan robot yasash. Mexanika, elektronika va dasturlashni birlashtirgan kurs.</p>
+          <div class="course-card__meta">
+            <div class="course-meta-item"><span>📅</span> 4 oy</div>
+            <div class="course-meta-item"><span>📊</span> O'rta</div>
+          </div>
+          <div class="course-card__footer">
+            <div class="course-card__price">400 000 so'm<small>/oy</small></div>
+            <a href="#" class="btn btn--primary" style="padding:8px 18px;font-size:13px">Batafsil →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="course-card">
+        <div class="course-card__media course-card__media--green">
+          <span class="course-card__emoji">🌐</span>
+          <span class="course-card__badge">12-17 yosh</span>
+        </div>
+        <div class="course-card__body">
+          <h3 class="course-card__title">Web Dasturlash</h3>
+          <p class="course-card__desc">HTML, CSS va JavaScript bilan professional saytlar va web ilovalar yarating. Portfolio loyiha bilan yakunlanadi.</p>
+          <div class="course-card__meta">
+            <div class="course-meta-item"><span>📅</span> 5 oy</div>
+            <div class="course-meta-item"><span>📊</span> O'rta</div>
+          </div>
+          <div class="course-card__footer">
+            <div class="course-card__price">380 000 so'm<small>/oy</small></div>
+            <a href="#" class="btn btn--primary" style="padding:8px 18px;font-size:13px">Batafsil →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="course-card">
+        <div class="course-card__media course-card__media--blue">
+          <span class="course-card__emoji">🧠</span>
+          <span class="course-card__badge">14-17 yosh</span>
+        </div>
+        <div class="course-card__body">
+          <h3 class="course-card__title">AI & Machine Learning</h3>
+          <p class="course-card__desc">Sun'iy intellekt asoslarini o'rganing. TensorFlow va Python bilan haqiqiy ML modellar quring.</p>
+          <div class="course-card__meta">
+            <div class="course-meta-item"><span>📅</span> 6 oy</div>
+            <div class="course-meta-item"><span>📊</span> Yuqori</div>
+          </div>
+          <div class="course-card__footer">
+            <div class="course-card__price">500 000 so'm<small>/oy</small></div>
+            <a href="#" class="btn btn--primary" style="padding:8px 18px;font-size:13px">Batafsil →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="course-card">
+        <div class="course-card__media course-card__media--coral">
+          <span class="course-card__emoji">🎮</span>
+          <span class="course-card__badge">7-12 yosh</span>
+        </div>
+        <div class="course-card__body">
+          <h3 class="course-card__title">Scratch & O'yin yaratish</h3>
+          <p class="course-card__desc">Vizual dasturlash tili Scratch orqali animatsiyalar va o'yinlar yarating. Eng kichkina yoshlar uchun ideal start.</p>
+          <div class="course-card__meta">
+            <div class="course-meta-item"><span>📅</span> 2 oy</div>
+            <div class="course-meta-item"><span>📊</span> Boshlang'ich</div>
+          </div>
+          <div class="course-card__footer">
+            <div class="course-card__price">300 000 so'm<small>/oy</small></div>
+            <a href="#" class="btn btn--primary" style="padding:8px 18px;font-size:13px">Batafsil →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="course-card">
+        <div class="course-card__media course-card__media--teal">
+          <span class="course-card__emoji">🎨</span>
+          <span class="course-card__badge">9-16 yosh</span>
+        </div>
+        <div class="course-card__body">
+          <h3 class="course-card__title">Raqamli San'at & Dizayn</h3>
+          <p class="course-card__desc">Figma va Adobe tools bilan UI/UX dizayn o'rganing. Kreativ fikrlash va vizual kommunikatsiya ko'nikmalari.</p>
+          <div class="course-card__meta">
+            <div class="course-meta-item"><span>📅</span> 3 oy</div>
+            <div class="course-meta-item"><span>📊</span> Boshlang'ich</div>
+          </div>
+          <div class="course-card__footer">
+            <div class="course-card__price">320 000 so'm<small>/oy</small></div>
+            <a href="#" class="btn btn--primary" style="padding:8px 18px;font-size:13px">Batafsil →</a>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="container">
+    <div class="cta__inner">
+      <div>
+        <h2 class="cta__title">Qaysi kurs mos ekanligini bilmaysizmi?</h2>
+        <p class="cta__text">Mutaxassislarimiz bilan bog'laning. Farzandingizning yoshiga va qiziqishlariga qarab eng to'g'ri kursni tavsiya qilamiz.</p>
+      </div>
+      <a href="{% url 'contact' %}" class="btn btn--accent btn--lg">📞 Maslahat olish</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+      const filter = this.dataset.filter;
+      document.querySelectorAll('.course-card').forEach(card => {
+        if (filter === 'all' || card.dataset.level === filter) {
+          card.style.display = '';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ course.name }} — PDP Junior{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+  <div class="container page-hero__inner">
+    <nav class="breadcrumb">
+      <a href="{% url 'index' %}">Bosh sahifa</a>
+      <span>›</span>
+      <a href="{% url 'courses' %}">Kurslar</a>
+      <span>›</span>
+      <span>{{ course.name }}</span>
+    </nav>
+    <div class="page-hero__tag">📚 {{ course.get_level_display }}</div>
+    <h1 class="page-hero__title"><span>{{ course.name }}</span></h1>
+    <p class="page-hero__sub">{{ course.description }}</p>
+  </div>
+</section>
+
+<section style="padding:80px 0">
+  <div class="container">
+    <div class="course-detail-grid">
+      <div class="course-detail-main">
+
+        <div class="course-detail-card">
+          <h2 style="font-size:22px;font-weight:800;margin-bottom:20px;color:var(--dark)">Kurs haqida</h2>
+          <p style="color:var(--text-muted);line-height:1.8">{{ course.description }}</p>
+        </div>
+
+        <div class="course-detail-card">
+          <h2 style="font-size:22px;font-weight:800;margin-bottom:20px;color:var(--dark)">Nima o'rganasiz?</h2>
+          <ul class="learn-list">
+            <li>✅ Dasturlashning asosiy tushunchalari va sintaksis</li>
+            <li>✅ Muammolarni algoritmik yechish usullari</li>
+            <li>✅ Real loyihalar yaratish va debugging</li>
+            <li>✅ Jamoaviy ishlash va kod review</li>
+            <li>✅ Portfolio loyiha tayyorlash</li>
+          </ul>
+        </div>
+
+        {% if course.mentors.all %}
+        <div class="course-detail-card">
+          <h2 style="font-size:22px;font-weight:800;margin-bottom:20px;color:var(--dark)">Mentorlar</h2>
+          <div style="display:flex;flex-direction:column;gap:16px">
+            {% for mentor in course.mentors.all %}
+            <div style="display:flex;align-items:center;gap:16px;padding:16px;background:var(--bg);border-radius:var(--radius-md)">
+              <div style="width:56px;height:56px;border-radius:50%;background:var(--primary-light);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0">👨‍💻</div>
+              <div>
+                <div style="font-weight:800;color:var(--dark)">{{ mentor.full_name }}</div>
+                <div style="font-size:13px;color:var(--primary);font-weight:700">{{ mentor.position }}</div>
+                <div style="font-size:13px;color:var(--text-muted)">{{ mentor.experience_years }}+ yil tajriba</div>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+        {% endif %}
+
+      </div>
+
+      <div class="course-detail-sidebar">
+        <div class="course-sidebar-card">
+          <div class="course-sidebar-emoji">
+            {% if 'Python' in course.name %}🐍{% elif 'Robot' in course.name %}🤖{% elif 'Web' in course.name %}🌐{% elif 'AI' in course.name %}🧠{% elif 'Scratch' in course.name %}🎮{% else %}💻{% endif %}
+          </div>
+
+          <div class="sidebar-info-list">
+            <div class="sidebar-info-item">
+              <span class="sidebar-info-icon">📅</span>
+              <div>
+                <div class="sidebar-info-label">Davomiyligi</div>
+                <div class="sidebar-info-val">{{ course.duration_months }} oy</div>
+              </div>
+            </div>
+            <div class="sidebar-info-item">
+              <span class="sidebar-info-icon">👶</span>
+              <div>
+                <div class="sidebar-info-label">Yosh</div>
+                <div class="sidebar-info-val">{{ course.age_range }} yosh</div>
+              </div>
+            </div>
+            <div class="sidebar-info-item">
+              <span class="sidebar-info-icon">📊</span>
+              <div>
+                <div class="sidebar-info-label">Daraja</div>
+                <div class="sidebar-info-val">{{ course.get_level_display }}</div>
+              </div>
+            </div>
+            {% if course.price %}
+            <div class="sidebar-info-item">
+              <span class="sidebar-info-icon">💰</span>
+              <div>
+                <div class="sidebar-info-label">Narxi</div>
+                <div class="sidebar-info-val" style="color:var(--primary);font-size:20px">{{ course.price|floatformat:0 }} so'm<small style="font-size:12px;color:var(--text-muted)">/oy</small></div>
+              </div>
+            </div>
+            {% endif %}
+          </div>
+
+          <a href="{% url 'contact' %}?course={{ course.id }}" class="btn btn--primary btn--lg" style="width:100%;justify-content:center;margin-top:8px">
+            🚀 Ro'yxatdan o'tish
+          </a>
+          <a href="{% url 'contact' %}" class="btn btn--outline" style="width:100%;justify-content:center;margin-top:10px">
+            📞 Konsultatsiya
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

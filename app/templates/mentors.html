@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Mentorlar — PDP Junior{% endblock %}
+{% block body_class %}page-mentors{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+  <div class="container page-hero__inner">
+    <nav class="breadcrumb">
+      <a href="{% url 'index' %}">Bosh sahifa</a>
+      <span>›</span>
+      <span>Mentorlar</span>
+    </nav>
+    <div class="page-hero__tag">👨‍🏫 Jamoamiz</div>
+    <h1 class="page-hero__title">Bizning <span>Mentorlar</span></h1>
+    <p class="page-hero__sub">Xalqaro tajribaga ega, bolalar bilan ishlashni sevadigan va har bir o'quvchiga individual yondashuvchi mutaxassislar.</p>
+  </div>
+</section>
+
+<section style="padding:80px 0">
+  <div class="container">
+
+    <!-- Stats bar -->
+    <div class="mentors-stats">
+      <div class="mentor-stat-item">
+        <span class="mentor-stat-num">15+</span>
+        <span class="mentor-stat-label">Mentorlar</span>
+      </div>
+      <div class="mentor-stat-item">
+        <span class="mentor-stat-num">5+</span>
+        <span class="mentor-stat-label">O'rtacha tajriba (yil)</span>
+      </div>
+      <div class="mentor-stat-item">
+        <span class="mentor-stat-num">8</span>
+        <span class="mentor-stat-label">Yo'nalishlar</span>
+      </div>
+      <div class="mentor-stat-item">
+        <span class="mentor-stat-num">1200+</span>
+        <span class="mentor-stat-label">O'qitilgan bolalar</span>
+      </div>
+    </div>
+
+    <div class="mentors-full-grid">
+      {% for mentor in mentors %}
+      <div class="mentor-card-full">
+        <div class="mentor-card-full__photo mentor-card__photo--{% cycle 'purple' 'yellow' 'green' 'blue' 'coral' 'teal' %}">
+          {% if mentor.photo %}
+            <img src="{{ mentor.photo.url }}" alt="{{ mentor.full_name }}" style="width:100%;height:100%;object-fit:cover">
+          {% else %}
+            {% cycle '👨‍💻' '👩‍💻' '🧑‍🏫' '👨‍🔬' '👩‍🎨' '🧑‍💻' %}
+          {% endif %}
+        </div>
+        <div class="mentor-card-full__body">
+          <h3 class="mentor-card-full__name">{{ mentor.full_name }}</h3>
+          <p class="mentor-card-full__pos">{{ mentor.position }}</p>
+          {% if mentor.course %}<span class="mentor-course-tag">{{ mentor.course.name }}</span>{% endif %}
+          {% if mentor.bio %}<p class="mentor-card-full__bio">{{ mentor.bio }}</p>{% endif %}
+          <div class="mentor-card-full__meta">
+            <span>🏆 {{ mentor.experience_years }}+ yil tajriba</span>
+          </div>
+          <div class="mentor-card__links" style="justify-content:flex-start">
+            {% if mentor.github %}<a href="{{ mentor.github }}" class="mentor-link" target="_blank">GH</a>{% endif %}
+            {% if mentor.linkedin %}<a href="{{ mentor.linkedin }}" class="mentor-link" target="_blank">in</a>{% endif %}
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      <!-- Placeholder mentors -->
+      {% for i in "12345678" %}
+      <div class="mentor-card-full">
+        <div class="mentor-card-full__photo mentor-card__photo--{% cycle 'purple' 'yellow' 'green' 'blue' 'coral' 'teal' 'purple' 'yellow' %}">
+          {% cycle '👨‍💻' '👩‍💻' '🧑‍🏫' '👨‍🔬' '👩‍🎨' '🧑‍💻' '👨‍🏫' '👩‍🔬' %}
+        </div>
+        <div class="mentor-card-full__body">
+          <h3 class="mentor-card-full__name">{% cycle 'Shoxrux Abduraxmonov' 'Malika Yusupova' 'Asilbek Mamatdaliyev' 'Zulfiya Qodirova' 'Bobur Toshmatov' 'Nilufar Hasanova' 'Jasur Razzaqov' 'Diyora Mirzayeva' %}</h3>
+          <p class="mentor-card-full__pos">{% cycle 'Senior Python Developer' 'Full Stack Web Developer' 'Robotics Engineer' 'UI/UX Designer' 'AI/ML Specialist' 'Frontend Developer' 'Mobile Developer' 'Data Scientist' %}</p>
+          <span class="mentor-course-tag">{% cycle 'Python' 'Web Dasturlash' 'Robototexnika' 'Raqamli Dizayn' 'AI & ML' 'Web Dasturlash' 'Scratch' 'Python' %}</span>
+          <p class="mentor-card-full__bio">{% cycle 'Python va Django bo\'yicha 5 yillik tajribaga ega. Google va Yandex hamkorlik dasturlarida ishtirok etgan.' 'React va Node.js mutaxassisi. Xalqaro startaplarda 4 yil ishlagan tajribali developer.' 'Arduino va Raspberry Pi bilan 3 yillik tajriba. STEM ta\'lim metodologiyasini chuqur biladi.' 'Figma Expert va Adobe Creative Suite mutaxassisi. 50+ loyiha portfolio.' 'TensorFlow va PyTorch bilan ishlash tajribasi. ICDL sertifikatlangan.' 'Vue.js va React mutaxassisi. Bolalar uchun maxsus o\'quv metodikasini ishlab chiqqan.' 'MIT App Inventor va Flutter developer. Bolalarga kodlashni o\'rgatish bo\'yicha treninglar o\'tkazgan.' 'Pandas, NumPy va Matplotlib bilan ma\'lumotlar tahlili.' %}
+          </p>
+          <div class="mentor-card-full__meta">
+            <span>🏆 {% cycle '5+' '4+' '3+' '6+' '4+' '3+' '2+' '5+' %} yil tajriba</span>
+          </div>
+          <div class="mentor-card__links" style="justify-content:flex-start">
+            <a href="#" class="mentor-link">GH</a>
+            <a href="#" class="mentor-link">in</a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Join team CTA -->
+<section style="padding:60px 0;background:var(--primary-light)">
+  <div class="container" style="text-align:center">
+    <div class="section-tag">Jamoa</div>
+    <h2 class="section-title">Siz ham mentor bo'lishni <span>xohlaysizmi?</span></h2>
+    <p class="section-subtitle" style="margin:0 auto 32px">Bolalarga IT o'rgatishni yaxshi ko'rsangiz, bizning jamoamizga qo'shiling. Ariza qoldiring!</p>
+    <a href="{% url 'contact' %}" class="btn btn--primary btn--lg">📩 Ariza qoldirish</a>
+  </div>
+</section>
+
+{% endblock %}

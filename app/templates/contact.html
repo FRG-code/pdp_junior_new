@@ -1,0 +1,185 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Bog'lanish — PDP Junior{% endblock %}
+{% block body_class %}page-contact{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+  <div class="container page-hero__inner">
+    <nav class="breadcrumb">
+      <a href="{% url 'index' %}">Bosh sahifa</a>
+      <span>›</span>
+      <span>Bog'lanish</span>
+    </nav>
+    <div class="page-hero__tag">📩 Aloqa</div>
+    <h1 class="page-hero__title">Biz bilan <span>Bog'laning</span></h1>
+    <p class="page-hero__sub">Savollaringizga javob berishga tayyormiz. Bepul sinov darsiga yoziling yoki konsultatsiya oling.</p>
+  </div>
+</section>
+
+<section class="contact-section">
+  <div class="container">
+    <div class="contact-grid">
+
+      <!-- Left: Info -->
+      <div class="contact-info">
+        <h2 class="contact-info__title">Siz bilan <span style="color:var(--primary)">muloqotda</span> bo'lishni xohlaymiz</h2>
+        <p class="contact-info__text">Farzandingizning qaysi kursga mos ekanligini aniqlash uchun, yoki istalgan savolingiz bo'lsa — bizning mutaxassislar 1 soat ichida siz bilan bog'lanadi.</p>
+
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="contact-item__icon">📍</div>
+            <div>
+              <div class="contact-item__label">Manzil</div>
+              <div class="contact-item__value">Toshkent shahri, Yunusobod tumani,<br>Amir Temur ko'chasi 108</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item__icon">📞</div>
+            <div>
+              <div class="contact-item__label">Telefon</div>
+              <div class="contact-item__value"><a href="tel:+998787774477" style="color:var(--primary)">+998 78 777-44-77</a></div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item__icon">✉️</div>
+            <div>
+              <div class="contact-item__label">Email</div>
+              <div class="contact-item__value"><a href="mailto:info@pdpjunior.uz" style="color:var(--primary)">info@pdpjunior.uz</a></div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item__icon">🕐</div>
+            <div>
+              <div class="contact-item__label">Ish vaqti</div>
+              <div class="contact-item__value">Dushanba – Shanba: 9:00 – 20:00<br>Yakshanba: 10:00 – 17:00</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Social links -->
+        <div>
+          <p style="font-weight:700;margin-bottom:12px;color:var(--text)">Ijtimoiy tarmoqlar:</p>
+          <div style="display:flex;gap:10px">
+            <a href="#" class="social" style="background:var(--primary-light);color:var(--primary);width:44px;height:44px" aria-label="Telegram">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-2.01 9.478c-.148.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L6.26 13.94l-2.95-.924c-.642-.2-.655-.642.136-.953l11.527-4.448c.534-.194 1.001.13.589.633z"/></svg>
+            </a>
+            <a href="#" class="social" style="background:var(--primary-light);color:var(--primary);width:44px;height:44px" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069z"/></svg>
+            </a>
+            <a href="#" class="social" style="background:var(--primary-light);color:var(--primary);width:44px;height:44px" aria-label="YouTube">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M23.495 6.205a3.007 3.007 0 00-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 00.527 6.205a31.247 31.247 0 00-.522 5.805 31.247 31.247 0 00.522 5.783 3.007 3.007 0 002.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 002.088-2.088 31.247 31.247 0 00.5-5.783 31.247 31.247 0 00-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Form -->
+      <div class="contact-form">
+        <h3 class="contact-form__title">Ariza qoldiring</h3>
+        <p class="contact-form__sub">Barcha maydonlarni to'ldiring. Biz 1 soat ichida siz bilan bog'lanamiz.</p>
+
+        <form method="post" action="">
+          {% csrf_token %}
+
+          {% if form.errors %}
+          <div style="background:#fff0f0;border:1px solid var(--coral);border-radius:var(--radius-sm);padding:12px 16px;margin-bottom:20px;color:var(--coral);font-size:14px;font-weight:600">
+            ⚠️ Iltimos, xatolarni to'g'irlang va qaytadan yuboring.
+          </div>
+          {% endif %}
+
+          <div class="form-group">
+            <label class="form-label">Ism *</label>
+            <input class="form-input {% if form.name.errors %}error{% endif %}"
+                   type="text" name="name"
+                   value="{{ form.name.value|default:'' }}"
+                   placeholder="Farzandingizning ismi" required>
+            {% if form.name.errors %}<span style="color:var(--coral);font-size:12px">{{ form.name.errors|join:', ' }}</span>{% endif %}
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Telefon raqam *</label>
+            <div style="display:flex;gap:10px">
+              <span style="display:flex;align-items:center;background:var(--bg);border:2px solid var(--border);border-radius:var(--radius-sm);padding:0 14px;font-weight:700;color:var(--text-muted);white-space:nowrap">🇺🇿 +998</span>
+              <input class="form-input {% if form.phone_number.errors %}error{% endif %}"
+                     type="tel" name="phone_number"
+                     value="{{ form.phone_number.value|default:'' }}"
+                     placeholder="90-123-45-67" required style="flex:1">
+            </div>
+            {% if form.phone_number.errors %}<span style="color:var(--coral);font-size:12px">{{ form.phone_number.errors|join:', ' }}</span>{% endif %}
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Kurs</label>
+            <select class="form-select" name="course">
+              <option value="">Kursni tanlang (ixtiyoriy)</option>
+              {% for course in courses %}
+              <option value="{{ course.id }}" {% if form.course.value == course.id|stringformat:'s' %}selected{% endif %}>{{ course.name }}</option>
+              {% empty %}
+              <option value="">Python dasturlash</option>
+              <option value="">Robototexnika</option>
+              <option value="">Web Dasturlash</option>
+              <option value="">AI & Machine Learning</option>
+              <option value="">Scratch & O'yin yaratish</option>
+              <option value="">Raqamli Dizayn</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Xabar (ixtiyoriy)</label>
+            <textarea class="form-textarea" name="message" placeholder="Qo'shimcha savolingiz yoki izohingiz...">{{ form.message.value|default:'' }}</textarea>
+          </div>
+
+          <button class="btn btn--primary btn--lg" type="submit" style="width:100%;justify-content:center">
+            🚀 Ariza yuborish
+          </button>
+
+          <p style="font-size:12px;color:var(--text-muted);text-align:center;margin-top:12px">
+            Ariza yuborganingiz bilan <a href="#" style="color:var(--primary)">Maxfiylik siyosati</a>ga rozilik bildirasiz
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section style="padding:80px 0;background:var(--bg)">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:48px">
+      <div class="section-tag">FAQ</div>
+      <h2 class="section-title">Ko'p beriladigan <span>savollar</span></h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary class="faq-q">Qaysi yoshdan boshlab bolalarni o'qitasiz?</summary>
+        <p class="faq-a">Biz 7 yoshdan 17 yoshgacha bo'lgan barcha bolalarni qabul qilamiz. Kichkina yoshlar uchun Scratch va raqamli san'at, katta yoshlilar uchun Python, Web va AI kurslari mavjud.</p>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">Bepul sinov darsi qanday ishlaydi?</summary>
+        <p class="faq-a">Ariza qoldirgandan so'ng, mutaxassisimiz siz bilan bog'lanib, qulay vaqtni belgilaydi. Sinov darsi 1 soat davom etadi va to'liq bepul. Darsdan keyin qaror qabul qilishingiz mumkin.</p>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">Darslar qanday formatda o'tiladi?</summary>
+        <p class="faq-a">Darslar markazda (offline) yoki masofaviy (online) formatda bo'lishi mumkin. Har bir dars 1.5 soat, haftada 2-3 marta. Barcha darslar yozib olinadi.</p>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">Kurs narxi qancha va to'lov qanday amalga oshiriladi?</summary>
+        <p class="faq-a">Kurs narxi 300,000 so'mdan 500,000 so'mgacha (kursga qarab). To'lov oylik amalga oshiriladi. Payme, Click, bank o'tkazma orqali to'lash mumkin.</p>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">Kurs oxirida qanday sertifikat beriladi?</summary>
+        <p class="faq-a">Kurs tugaganidan so'ng PDP Junior tomonidan rasmiy sertifikat beriladi. Shuningdek, har bir o'quvchi real loyiha bilan portfoliosini boshlaydi.</p>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">Ota-onalar darslarda qatnasha oladimi?</summary>
+        <p class="faq-a">Ha, xohlasangiz darslarni kuzatishingiz mumkin. Har oyda ota-onalar uchun ochiq kun tashkil etiladi. Telegram orqali farzandingizning rivojlanishini doimiy kuzatishingiz mumkin.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

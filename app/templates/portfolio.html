@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Portfolio — PDP Junior{% endblock %}
+{% block body_class %}page-portfolio{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+  <div class="container page-hero__inner">
+    <nav class="breadcrumb">
+      <a href="{% url 'index' %}">Bosh sahifa</a>
+      <span>›</span>
+      <span>Portfolio</span>
+    </nav>
+    <div class="page-hero__tag">🏆 O'quvchilar ishlari</div>
+    <h1 class="page-hero__title">O'quvchilar <span>Portfoliosi</span></h1>
+    <p class="page-hero__sub">Bizning o'quvchilar yaratgan real loyihalar. Har bir ishtiyoqli fikr bu yerda haqiqatga aylanadi.</p>
+  </div>
+</section>
+
+<section style="padding:80px 0">
+  <div class="container">
+
+    <!-- Filter by course -->
+    <div class="filter-bar">
+      <a href="{% url 'portfolio' %}" class="filter-btn {% if not request.GET.course %}active{% endif %}">Barchasi</a>
+      {% for course in courses %}
+      <a href="?course={{ course.id }}" class="filter-btn {% if request.GET.course == course.id|stringformat:'s' %}active{% endif %}">{{ course.name }}</a>
+      {% empty %}
+      <button class="filter-btn active">Barchasi</button>
+      <button class="filter-btn">Python</button>
+      <button class="filter-btn">Robototexnika</button>
+      <button class="filter-btn">Web</button>
+      <button class="filter-btn">AI & ML</button>
+      {% endfor %}
+    </div>
+
+    <div class="portfolio-grid">
+      {% for student in students %}
+      <div class="portfolio-card">
+        <div class="portfolio-card__thumb">
+          {% if student.project_image %}
+            <img src="{{ student.project_image.url }}" alt="{{ student.project_title }}" style="width:100%;height:100%;object-fit:cover">
+          {% else %}
+            {% if student.course %}
+              {% if 'Python' in student.course.name %}🐍
+              {% elif 'Robot' in student.course.name %}🤖
+              {% elif 'Web' in student.course.name %}🌐
+              {% elif 'AI' in student.course.name %}🧠
+              {% else %}💻{% endif %}
+            {% else %}🎮{% endif %}
+          {% endif %}
+        </div>
+        <div class="portfolio-card__body">
+          {% if student.course %}<div class="portfolio-card__course">{{ student.course.name }}</div>{% endif %}
+          <h3 class="portfolio-card__title">{{ student.project_title }}</h3>
+          <p class="portfolio-card__desc">{{ student.project_description|truncatechars:100 }}</p>
+          <div class="portfolio-card__footer">
+            <div class="portfolio-card__author">
+              <div class="mini-avatar">{{ student.full_name|first }}</div>
+              <div>
+                <div class="portfolio-card__name">{{ student.full_name }}</div>
+                <div class="portfolio-card__year">{{ student.graduation_year }}-yil</div>
+              </div>
+            </div>
+            {% if student.project_url %}
+            <a href="{{ student.project_url }}" target="_blank" class="btn btn--outline" style="padding:6px 14px;font-size:12px">Ko'rish →</a>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      <!-- Placeholder portfolios -->
+      {% for p in "123456789" %}
+      <div class="portfolio-card">
+        <div class="portfolio-card__thumb">
+          {% cycle '🐍' '🤖' '🌐' '🧠' '🎮' '🎨' '🐍' '🤖' '🌐' %}
+        </div>
+        <div class="portfolio-card__body">
+          <div class="portfolio-card__course">{% cycle 'Python' 'Robototexnika' 'Web' 'AI & ML' 'Scratch' 'Dizayn' 'Python' 'Robototexnika' 'Web' %}</div>
+          <h3 class="portfolio-card__title">{% cycle 'Ob-havo bashorat dasturi' 'Chiziq kuzatuvchi robot' 'Shaxsiy portfolio sayt' 'Rasm tahlil AI' 'Labirint o\'yini' 'Mobile App UI' 'Telefon daftar app' 'Smart uy roboti' 'E-commerce sayt' %}</h3>
+          <p class="portfolio-card__desc">{% cycle 'OpenWeather API bilan Python Flask yordamida qurilgan ob-havo prognozilovchi veb-ilova.' 'Arduino Uno asosida qurilgan qora chiziqni kuzatuvchi avtonom robot.' 'HTML, CSS va JavaScript bilan yaratilgan to\'liq responsive portfolio sayti.' 'Keras va TensorFlow bilan qurilgan rasm klassifikatsiya modeli.' 'Scratch dasturida yaratilgan murakkab labirint o\'yini — 5 bosqich.' 'Figma va Adobe XD bilan yaratilgan zamonaviy mobil ilova dizayni.' 'Python va SQLite bilan yaratilgan to\'liq CRUD kontakt menejeri.' 'Raspberry Pi asosida qurilgan aqlli uy avtomatizatsiya tizimi.' 'Django va Bootstrap bilan qurilgan to\'liq funktsional onlayn do\'kon.' %}
+          </p>
+          <div class="portfolio-card__footer">
+            <div class="portfolio-card__author">
+              <div class="mini-avatar">{% cycle 'A' 'B' 'C' 'D' 'E' 'F' 'G' 'H' 'I' %}</div>
+              <div>
+                <div class="portfolio-card__name">{% cycle 'Ali Karimov' 'Barno Yusupova' 'Comil Toshev' 'Dilnoza Rahimova' 'Eldor Mirzayev' 'Feruza Nazarova' 'Gulnora Xolova' 'Hamza Umarov' 'Iroda Saidova' %}</div>
+                <div class="portfolio-card__year">{% cycle '2024' '2024' '2023' '2024' '2023' '2024' '2024' '2023' '2024' %}-yil</div>
+              </div>
+            </div>
+            <a href="#" class="btn btn--outline" style="padding:6px 14px;font-size:12px">Ko'rish →</a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+      {% endfor %}
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="container">
+    <div class="cta__inner">
+      <div>
+        <h2 class="cta__title">Farzandingizning loyihasi<br>ham shu yerda bo'lsin!</h2>
+        <p class="cta__text">Har bir o'quvchi kurs oxirida real loyiha yaratadi va portfolio to'plashni boshlaydi. Kelajakda bu katta ustunlik beradi.</p>
+      </div>
+      <a href="{% url 'contact' %}" class="btn btn--accent btn--lg">🚀 Boshlash</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

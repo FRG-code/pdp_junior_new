@@ -1,0 +1,145 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Jamoa — PDP Junior{% endblock %}
+{% block body_class %}page-team{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+  <div class="container page-hero__inner">
+    <nav class="breadcrumb">
+      <a href="{% url 'index' %}">Bosh sahifa</a>
+      <span>›</span>
+      <span>Jamoa</span>
+    </nav>
+    <div class="page-hero__tag">👥 Bizning jamoa</div>
+    <h1 class="page-hero__title">Kuchli <span>Jamoa</span></h1>
+    <p class="page-hero__sub">PDP Junior'ni boshqaradigan va rivojlantiradigan professional jamoa. Har birimiz farzandlaringizning kelajagi uchun ishlaydi.</p>
+  </div>
+</section>
+
+<section style="padding:80px 0">
+  <div class="container">
+
+    <!-- Leadership -->
+    <div style="text-align:center;margin-bottom:48px">
+      <div class="section-tag">Rahbariyat</div>
+      <h2 class="section-title">Jamoamizning <span>yetakchilari</span></h2>
+    </div>
+
+    <div class="leadership-grid">
+      {% for member in team_members|slice:":3" %}
+      <div class="leader-card">
+        <div class="leader-card__photo">
+          {% if member.photo %}
+            <img src="{{ member.photo.url }}" alt="{{ member.full_name }}">
+          {% else %}
+            {% cycle '👨‍💼' '👩‍💼' '🧑‍💼' %}
+          {% endif %}
+        </div>
+        <div class="leader-card__body">
+          <h3 class="leader-card__name">{{ member.full_name }}</h3>
+          <p class="leader-card__pos">{{ member.position }}</p>
+          {% if member.bio %}<p class="leader-card__bio">{{ member.bio }}</p>{% endif %}
+        </div>
+      </div>
+      {% empty %}
+      <!-- Placeholder leaders -->
+      <div class="leader-card">
+        <div class="leader-card__photo">👨‍💼</div>
+        <div class="leader-card__body">
+          <h3 class="leader-card__name">Jamshid Karimov</h3>
+          <p class="leader-card__pos">Bosh Direktor (CEO)</p>
+          <p class="leader-card__bio">10 yillik IT ta'lim sohasidagi tajriba. PDP Academic asoschilaridan biri. Bolalar ta'limi bo'yicha ko'plab xalqaro konferentsiyalarda ishtirok etgan.</p>
+        </div>
+      </div>
+      <div class="leader-card">
+        <div class="leader-card__photo">👩‍💼</div>
+        <div class="leader-card__body">
+          <h3 class="leader-card__name">Sarvinoz Toshmatova</h3>
+          <p class="leader-card__pos">Ta'lim Direktori (CDO)</p>
+          <p class="leader-card__bio">STEM metodologiyasi bo'yicha mutaxassis. Stanford University'da qo'shimcha ta'lim olgan. O'quv dasturlarini ishlab chiquvchi.</p>
+        </div>
+      </div>
+      <div class="leader-card">
+        <div class="leader-card__photo">🧑‍💼</div>
+        <div class="leader-card__body">
+          <h3 class="leader-card__name">Farrux Xolmatov</h3>
+          <p class="leader-card__pos">Texnik Direktor (CTO)</p>
+          <p class="leader-card__bio">Full-stack developer va cloud arxitekt. 8 yillik dasturlash tajribasi. Markazning texnik infratuzilmasini boshqaradi.</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <!-- Full team -->
+    <div style="text-align:center;margin:60px 0 40px">
+      <div class="section-tag">Hamkorlar</div>
+      <h2 class="section-title">Butun <span>jamoa</span></h2>
+      <p class="section-subtitle" style="margin:0 auto">Marketing, dizayn, texnik qo'llab-quvvatlash va boshqa mutaxassislar</p>
+    </div>
+
+    <div class="team-grid">
+      {% for member in team_members %}
+      <div class="team-card">
+        <div class="team-card__photo">
+          {% if member.photo %}
+            <img src="{{ member.photo.url }}" alt="{{ member.full_name }}" style="width:100%;height:100%;object-fit:cover">
+          {% else %}
+            {% cycle '🧑‍💻' '👩‍🎨' '🧑‍📊' '👨‍🔧' '👩‍💬' '🧑‍📱' '👨‍🎓' '👩‍🏫' %}
+          {% endif %}
+        </div>
+        <div class="team-card__body">
+          <div class="team-card__name">{{ member.full_name }}</div>
+          <div class="team-card__role">{{ member.position }}</div>
+        </div>
+      </div>
+      {% empty %}
+      {% for t in "12345678" %}
+      <div class="team-card">
+        <div class="team-card__photo">{% cycle '🧑‍💻' '👩‍🎨' '🧑‍📊' '👨‍🔧' '👩‍💬' '🧑‍📱' '👨‍🎓' '👩‍🏫' %}</div>
+        <div class="team-card__body">
+          <div class="team-card__name">{% cycle 'Zafar Normatov' 'Gulbahor Rashidova' 'Otabek Muxtarov' 'Kamola Xudoyberdiyeva' 'Umid Tursunov' 'Sabina Yoqubova' 'Mirzo Holiqov' 'Dilorom Ismoilova' %}</div>
+          <div class="team-card__role">{% cycle 'Frontend Developer' 'Grafik Dizayner' 'Marketing Menejeri' 'Texnik Qo\'llab-quvvatlash' 'SMM Mutaxassisi' 'Kontent Yaratuvchi' 'DevOps Engineer' 'O\'quv Koordinatori' %}</div>
+        </div>
+      </div>
+      {% endfor %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Values section -->
+<section style="padding:80px 0;background:var(--primary-light)">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:48px">
+      <div class="section-tag">Qadriyatlar</div>
+      <h2 class="section-title">Bizni birlashtiruvchi <span>asoslar</span></h2>
+    </div>
+    <div class="values-grid">
+      <div class="value-card">
+        <div class="value-card__icon">❤️</div>
+        <h3 class="value-card__title">Bolalarga muhabbat</h3>
+        <p>Har bir o'quvchi bizning uchun kelajak. Biz farzandlaringizni o'z farzandlarimiz kabi qabul qilamiz.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-card__icon">🎯</div>
+        <h3 class="value-card__title">Natijaga yo'nalganlik</h3>
+        <p>Har bir kurs yakunida o'quvchi aniq ko'nikma va real loyiha bilan chiqadi. Biz so'z emas, natija beruvchimiz.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-card__icon">🔄</div>
+        <h3 class="value-card__title">Doimiy rivojlanish</h3>
+        <p>IT soha tez o'zgaradi. Biz o'z dasturlarimizni har chorakda yangilaymiz va mentorlarimiz doimiy treningda bo'ladi.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-card__icon">🤝</div>
+        <h3 class="value-card__title">Hamkorlik</h3>
+        <p>Ota-onalar, o'quvchilar va mentorlar bilan ochiq muloqot. Barchasi birgalikda eng yaxshi natijaga erishishimiz uchun.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

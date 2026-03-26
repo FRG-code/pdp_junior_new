@@ -1,0 +1,365 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}PDP Junior — Bolalar uchun IT ta'lim{% endblock %}
+{% block body_class %}page-home{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero__inner">
+      <div class="hero__content">
+        <div class="hero__badge">
+          🏆 Toshkentning #1 bolalar IT markazi
+        </div>
+        <h1 class="hero__title">
+          Farzandingiz <span>kelajak</span><br>
+          texnologini bugun<br>
+          tayyorlaymiz
+        </h1>
+        <p class="hero__text">
+          PDP Junior'da bolalar dasturlash, robototexnika va raqamli ijodkorlikni
+          o'yin orqali o'rganadilar. 7 yoshdan 17 yoshgacha bo'lgan barcha bolalar
+          uchun maxsus dasturlar.
+        </p>
+        <div class="hero__actions">
+          <a href="{% url 'contact' %}" class="btn btn--primary btn--lg">
+            🚀 Bepul sinov darsi
+          </a>
+          <a href="{% url 'courses' %}" class="btn btn--outline btn--lg">
+            Kurslarni ko'rish
+          </a>
+        </div>
+        <div class="hero__stats">
+          <div class="hero__stat">
+            <div class="hero__stat-num">1200<span>+</span></div>
+            <div class="hero__stat-label">O'quvchilar</div>
+          </div>
+          <div class="hero__stat">
+            <div class="hero__stat-num">8<span>+</span></div>
+            <div class="hero__stat-label">Kurslar</div>
+          </div>
+          <div class="hero__stat">
+            <div class="hero__stat-num">15<span>+</span></div>
+            <div class="hero__stat-label">Mentorlar</div>
+          </div>
+          <div class="hero__stat">
+            <div class="hero__stat-num">98<span>%</span></div>
+            <div class="hero__stat-label">Mamnunlik</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__visual">
+        <div class="hero__blob"></div>
+        <div class="hero__img-wrap">
+          <div class="hero__img-placeholder">
+            <div class="emoji">👨‍💻</div>
+            <p>Kelajak dasturchilar</p>
+          </div>
+        </div>
+        <div class="hero__card" style="top:20px;left:-20px">
+          <span class="card-ico">💻</span>
+          <span>Dasturlash</span>
+        </div>
+        <div class="hero__card" style="bottom:60px;right:-20px">
+          <span class="card-ico">🤖</span>
+          <span>Robototexnika</span>
+        </div>
+        <div class="hero__card" style="top:50%;left:-40px;transform:translateY(-50%)">
+          <span class="card-ico">🎮</span>
+          <span>O'yin yaratish</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REGISTRATION FORM -->
+<section class="reg-section">
+  <div class="container">
+    <div class="reg-inner">
+      <div class="reg-text">
+        <div class="section-tag">Ro'yxatdan o'ting</div>
+        <h2 class="section-title" style="margin-bottom:8px">
+          Bepul <span>sinov darsi</span>ga<br>yoziling!
+        </h2>
+        <p class="section-subtitle">Birinchi dars mutlaqo bepul. Farzandingiz kurs bilan tanishib, qaror qabul qiladi.</p>
+        <ul class="reg-benefits">
+          <li>✅ Bepul 1 soatlik sinov darsi</li>
+          <li>✅ Individual yondashuv</li>
+          <li>✅ Sertifikat va portfolio</li>
+          <li>✅ Tajribali mentorlar</li>
+        </ul>
+      </div>
+      <form class="reg-form" action="{% url 'contact' %}" method="post">
+        {% csrf_token %}
+        <div class="hero__form-wrap">
+          <h3 class="hero__form-title">Ariza qoldiring</h3>
+          <p class="hero__form-sub">Bizning mutaxassislar siz bilan bog'lanishadi</p>
+          <div class="form-group">
+            <label class="form-label">Ism *</label>
+            <input class="form-input" type="text" name="name" placeholder="Farzandingizning ismi" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Telefon *</label>
+            <input class="form-input" type="tel" name="phone_number" placeholder="+998 90 123-45-67" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Kurs</label>
+            <select class="form-select" name="course">
+              <option value="">Kursni tanlang</option>
+              {% for course in courses %}
+              <option value="{{ course.id }}">{{ course.name }}</option>
+              {% empty %}
+              <option value="">Python</option>
+              <option value="">Robototexnika</option>
+              <option value="">Web Dasturlash</option>
+              {% endfor %}
+            </select>
+          </div>
+          <button class="btn btn--primary" style="width:100%;justify-content:center;padding:14px" type="submit">
+            🚀 Ariza yuborish
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="container">
+    <div class="stats__grid">
+      <div class="stat-card">
+        <div class="stat-card__num">1200<span>+</span></div>
+        <div class="stat-card__label">Bitiruvchilar</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card__num">8<span>+</span></div>
+        <div class="stat-card__label">Kurslar</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card__num">15<span>+</span></div>
+        <div class="stat-card__label">Mentor</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card__num">98<span>%</span></div>
+        <div class="stat-card__label">Mamnunlik darajasi</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section class="courses-section">
+  <div class="container">
+    <div class="courses-section__head">
+      <div>
+        <div class="section-tag">Kurslarimiz</div>
+        <h2 class="section-title">Farzandingiz uchun <span>eng yaxshi</span> kurslar</h2>
+        <p class="section-subtitle">7 yoshdan 17 yoshgacha bo'lgan bolalar uchun maxsus ishlab chiqilgan dasturlar</p>
+      </div>
+      <a href="{% url 'courses' %}" class="btn btn--outline">Barcha kurslar →</a>
+    </div>
+
+    <div class="courses-grid">
+      {% for course in courses %}
+      <article class="course-card">
+        <div class="course-card__media course-card__media--{% cycle 'purple' 'yellow' 'green' 'blue' 'coral' 'teal' %}">
+          <span class="course-card__emoji">{% if 'Python' in course.name %}🐍{% elif 'Robot' in course.name %}🤖{% elif 'Web' in course.name %}🌐{% elif 'AI' in course.name %}🧠{% elif 'Scratch' in course.name %}🎮{% else %}💻{% endif %}</span>
+          <span class="course-card__badge">{{ course.age_range }} yosh</span>
+        </div>
+        <div class="course-card__body">
+          <h3 class="course-card__title">{{ course.name }}</h3>
+          <p class="course-card__desc">{{ course.description|truncatechars:80 }}</p>
+          <div class="course-card__meta">
+            <div class="course-meta-item"><span>📅</span> {{ course.duration_months }} oy</div>
+            <div class="course-meta-item"><span>📊</span> {{ course.get_level_display }}</div>
+          </div>
+          <div class="course-card__footer">
+            <div class="course-card__price">
+              {% if course.price %}{{ course.price|floatformat:0 }} so'm<small>/oy</small>{% else %}Bepul sinov{% endif %}
+            </div>
+            <a href="{% url 'course_detail' course.slug %}" class="btn btn--primary" style="padding:8px 18px;font-size:13px">Batafsil</a>
+          </div>
+        </div>
+      </article>
+      {% empty %}
+      <!-- Placeholder cards if no courses in DB -->
+      {% for item in "123456" %}
+      <article class="course-card">
+        <div class="course-card__media course-card__media--{% cycle 'purple' 'yellow' 'green' 'blue' 'coral' 'teal' %}">
+          <span class="course-card__emoji">{% cycle '🐍' '🤖' '🌐' '🧠' '🎮' '🎨' %}</span>
+          <span class="course-card__badge">{% cycle '7-10' '8-14' '10-17' '12-17' '7-12' '7-14' %} yosh</span>
+        </div>
+        <div class="course-card__body">
+          <h3 class="course-card__title">{% cycle 'Python' 'Robototexnika' 'Web Dasturlash' 'AI & ML' 'Scratch' 'Raqamli San\'at' %}</h3>
+          <p class="course-card__desc">{% cycle 'Mantiqiy fikrlash va dasturlash asoslarini o\'rganing' 'Arduino va mexanik qurilmalar bilan ishlang' 'HTML, CSS va JavaScript bilan saytlar yarating' 'Sun\'iy intellekt va machine learning asoslari' 'Vizual dasturlash va o\'yin yaratish' 'Grafik dizayn va raqamli ijodkorlik' %}</p>
+          <div class="course-card__meta">
+            <div class="course-meta-item"><span>📅</span> {% cycle '3' '4' '3' '6' '2' '3' %} oy</div>
+            <div class="course-meta-item"><span>📊</span> {% cycle 'Boshlang\'ich' 'O\'rta' 'Boshlang\'ich' 'Yuqori' 'Boshlang\'ich' 'O\'rta' %}</div>
+          </div>
+          <div class="course-card__footer">
+            <div class="course-card__price">{% cycle '350 000' '400 000' '380 000' '500 000' '300 000' '320 000' %} so'm<small>/oy</small></div>
+            <a href="{% url 'courses' %}" class="btn btn--primary" style="padding:8px 18px;font-size:13px">Batafsil</a>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why">
+  <div class="container">
+    <div style="text-align:center;max-width:600px;margin:0 auto">
+      <div class="section-tag">Nima uchun biz?</div>
+      <h2 class="section-title">PDP Junior'ni <span>maqtanchoq</span> qiladigan narsa</h2>
+      <p class="section-subtitle">Biz faqat kod o'rgatmaymiz — biz farzandingizning butun kelajagini shakllantiramiz</p>
+    </div>
+    <div class="why__grid">
+      <div class="why-card">
+        <div class="why-card__icon">🎯</div>
+        <h3 class="why-card__title">Yoshga mos dastur</h3>
+        <p class="why-card__text">Har bir yosh guruhi uchun maxsus ishlab chiqilgan o'quv dasturi. 7 yoshli bola Scratch orqali, 15 yoshli Python va AI ni o'rganadi.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-card__icon">👨‍🏫</div>
+        <h3 class="why-card__title">Tajribali mentorlar</h3>
+        <p class="why-card__text">Har bir mentorImiz real loyihalarda ishlagan va bolalar bilan ishlash bo'yicha maxsus treningdan o'tgan professional mutaxassislar.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-card__icon">🏆</div>
+        <h3 class="why-card__title">Portfolio va sertifikat</h3>
+        <p class="why-card__text">Kurs oxirida har bir o'quvchi real loyiha yaratadi va xalqaro sertifikat oladi. Bu kelajakda universitetga kirishda muhim ustunlik beradi.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-card__icon">🎮</div>
+        <h3 class="why-card__title">O'yin orqali o'rganish</h3>
+        <p class="why-card__text">Gamification metodologiyasi asosida qurilgan darslar. Bolalar o'yin o'ynayotgandek his qilib, aslida murakkab dasturlash tushunchalarini o'zlashtiradi.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-card__icon">👨‍👩‍👧</div>
+        <h3 class="why-card__title">Ota-onalar bilan aloqa</h3>
+        <p class="why-card__text">Har hafta ota-onalarga farzandining rivojlanishi haqida hisobot. Telegram orqali doimiy muloqot va tavsiyalar.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-card__icon">🌐</div>
+        <h3 class="why-card__title">Online va offline</h3>
+        <p class="why-card__text">Qulay bo'lgan formatni tanlang — markazda yoki uydan online. Barcha darslar yozib olinadi va istalgan vaqt ko'rish mumkin.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENTORS PREVIEW -->
+<section class="mentors-section">
+  <div class="container">
+    <div class="mentors-section__head">
+      <div>
+        <div class="section-tag">Mentorlar</div>
+        <h2 class="section-title">Farzandingizni <span>eng yaxshi</span> ustozlar o'qitadi</h2>
+        <p class="section-subtitle">Xalqaro tajribaga ega, bolalar psixologiyasini biladigan mutaxassislar</p>
+      </div>
+      <a href="{% url 'mentors' %}" class="btn btn--outline">Barcha mentorlar →</a>
+    </div>
+    <div class="mentors-grid">
+      {% for mentor in mentors %}
+      <div class="mentor-card">
+        <div class="mentor-card__photo mentor-card__photo--{% cycle 'purple' 'yellow' 'green' 'blue' %}">
+          {% if mentor.photo %}<img src="{{ mentor.photo.url }}" alt="{{ mentor.full_name }}">
+          {% else %}👨‍💻{% endif %}
+        </div>
+        <div class="mentor-card__body">
+          <h3 class="mentor-card__name">{{ mentor.full_name }}</h3>
+          <p class="mentor-card__pos">{{ mentor.position }}</p>
+          <p class="mentor-card__exp">{{ mentor.experience_years }}+ yil tajriba</p>
+          <div class="mentor-card__links">
+            {% if mentor.github %}<a href="{{ mentor.github }}" class="mentor-link" target="_blank">GH</a>{% endif %}
+            {% if mentor.linkedin %}<a href="{{ mentor.linkedin }}" class="mentor-link" target="_blank">in</a>{% endif %}
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      {% for m in "1234" %}
+      <div class="mentor-card">
+        <div class="mentor-card__photo mentor-card__photo--{% cycle 'purple' 'yellow' 'green' 'blue' %}">
+          {% cycle '👨‍💻' '👩‍💻' '🧑‍🏫' '👨‍🔬' %}
+        </div>
+        <div class="mentor-card__body">
+          <h3 class="mentor-card__name">{% cycle 'Shoxrux Abduraxmonov' 'Malika Yusupova' 'Asilbek Mamatdaliyev' 'Zulfiya Qodirov' %}</h3>
+          <p class="mentor-card__pos">{% cycle 'Python / AI Mentor' 'Web Dasturlash Mentori' 'Robototexnika Mentori' 'Scratch / Junior Mentori' %}</p>
+          <p class="mentor-card__exp">{% cycle '5+' '4+' '3+' '2+' %} yil tajriba</p>
+          <div class="mentor-card__links">
+            <a href="#" class="mentor-link">GH</a>
+            <a href="#" class="mentor-link">in</a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews">
+  <div class="container">
+    <div style="text-align:center;max-width:600px;margin:0 auto">
+      <div class="section-tag" style="background:rgba(108,99,255,0.2);color:rgba(255,255,255,0.8)">Fikrlar</div>
+      <h2 class="section-title" style="color:white">Ota-onalar <span style="color:var(--accent)">nima deyishadi?</span></h2>
+      <p class="section-subtitle" style="color:rgba(255,255,255,0.5)">1200+ o'quvchining ota-onalari o'z fikrlarini baham ko'rdi</p>
+    </div>
+    <div class="reviews__grid">
+      {% for review in reviews %}
+      <div class="review-card">
+        <div class="review-card__stars">{% for i in "12345" %}<span class="star">★</span>{% endfor %}</div>
+        <p class="review-card__text">{{ review.text }}</p>
+        <div class="review-card__author">
+          <div class="review-card__avatar">{{ review.parent_name|first }}</div>
+          <div>
+            <div class="review-card__name">{{ review.parent_name }}</div>
+            <div class="review-card__role">{{ review.child_name }} ning ota-onasi</div>
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      {% for r in "123456" %}
+      <div class="review-card">
+        <div class="review-card__stars">{% for i in "12345" %}<span class="star">★</span>{% endfor %}</div>
+        <p class="review-card__text">{% cycle 'Farzandim PDP Junior\'ga kelgandan beri dasturlashga qiziqishi oshdi. Mentorlar juda yaxshi, ularning yondashuvi bolalarga qulay.' 'O\'g\'lim 3 oyda o\'zining birinchi o\'yinini yaratdi! Bu bizni hayratga qoldirdi. Markazning usuli juda samarali.' 'Qizim robototexnika kursida juda ko\'p narsalarni o\'rgandi. Endi u texnik muammolarni mustaqil hal qila oladi.' 'PDP Junior\'dagi darslar qiziqarli va interaktiv. Farzandim har safar darsga xursandchilik bilan boradi.' 'Sertifikat olish uchun yaxshi imkoniyat. Farzandim endi o\'zini kelajakda IT sohasida ko\'rmoqchi.' '6 oy ichida farzandim o\'zgarib ketdi — mantiqiy fikrlashi kuchaydi, jamoada ishlashni o\'rgandi.' %}</p>
+        <div class="review-card__author">
+          <div class="review-card__avatar">{% cycle 'N' 'J' 'M' 'S' 'F' 'A' %}</div>
+          <div>
+            <div class="review-card__name">{% cycle 'Nilufar Rahimova' 'Jasur To\'xtayev' 'Mohira Karimova' 'Sardor Umarov' 'Feruza Nazarova' 'Alisher Xolmatov' %}</div>
+            <div class="review-card__role">{% cycle 'Ali' 'Doniyor' 'Kamila' 'Bobur' 'Zulfiya' 'Sanjar' %}ning ota-onasi</div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="container">
+    <div class="cta__inner">
+      <div>
+        <h2 class="cta__title">Bugun qadam tashlang —<br>kelajak kutmoqda!</h2>
+        <p class="cta__text">Birinchi bepul sinov darsiga yoziling va farzandingizning qaysi kursga qiziqishini bilib oling.</p>
+      </div>
+      <a href="{% url 'contact' %}" class="btn btn--accent btn--lg">
+        🎯 Bepul sinov darsi — Jo'natish
+      </a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
